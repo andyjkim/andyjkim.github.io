@@ -122,16 +122,29 @@ main {
 
 .site-footer {
 	width: 100%;
-	max-width: calc(var(--max-width) - 2.5rem);
+	max-width: var(--max-width);
 	margin: 0 auto;
-	padding: 2rem 0 3rem;
+	padding: 2rem 1.25rem 3rem;
+	padding-left: max(1.25rem, env(safe-area-inset-left));
+	padding-right: max(1.25rem, env(safe-area-inset-right));
+	padding-bottom: max(3rem, env(safe-area-inset-bottom));
+	position: relative;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	gap: 1rem;
 	color: var(--text-muted);
 	font-size: 0.85rem;
-	border-top: 1px solid var(--border);
+}
+
+.site-footer::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: max(1.25rem, env(safe-area-inset-left));
+	right: max(1.25rem, env(safe-area-inset-right));
+	height: 1px;
+	background: var(--border);
 }
 
 .site-footer p {
